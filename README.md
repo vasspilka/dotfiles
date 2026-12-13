@@ -46,3 +46,24 @@ After linking, restart your shell or `source ~/.zshrc`.
 Machine-local config goes in `~/.zprofile` — sourced by `.zshrc` but never symlinked or committed.
 
 Claude Code/Pi auth, sessions, caches, histories, and other runtime state are intentionally not synced (for example `~/.claude.json`, `~/.pi/agent/auth.json`, and session directories).
+
+## Vasilis Toolkit
+
+Install from GitHub with the Codex CLI, then start a new session.
+
+```sh
+codex plugin marketplace add vasspilka/dotfiles
+codex plugin add vasilis-toolkit@vasspilka
+```
+
+Run `./plugins/vasilis-toolkit/build.py` with Python 3 to refresh the packaged
+skills and generate a versioned ZIP beside the script. Commit the packaged
+skills with their sources for Git installs. The ZIP is ignored by Git.
+
+For a separate Cloud installation, use the ZIP. Upload it in ChatGPT on the web under **Plugins → Add ZIP file**
+when available. Install it and open a fresh Codex Cloud chat to test `create-ui`.
+
+Edit the original skill in `.claude/skills/create-ui/SKILL.md`. The builder
+includes only the SKILL.md files named in `SKILLS`. Add supporting files
+explicitly if a future skill needs them. Bump the version in
+`plugins/vasilis-toolkit/plugin.json` before uploading an update.

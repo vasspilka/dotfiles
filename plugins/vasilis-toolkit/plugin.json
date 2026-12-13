@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vasilis-toolkit",
+  "version": "0.1.0",
+  "description": "Explore, plan, implement and verify UI ideas with create-ui."
+}

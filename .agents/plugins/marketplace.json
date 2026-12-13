@@ -1,0 +1,12 @@
+{
+  "name": "vasspilka",
+  "interface": { "displayName": "Vasilis Plugins" },
+  "plugins": [
+    {
+      "name": "vasilis-toolkit",
+      "source": { "source": "local", "path": "./plugins/vasilis-toolkit" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
