@@ -15,12 +15,13 @@ After receiving it, orchistrate an R&D team of agents to do the following:
 2. Specification: Analyze the exploration results and come up with a Plan to apply improvements
 3. Implementation: Implement 
 4. Verification: QA for bugs, code quality and to verify the ideas applied.
+5. Open a PR. Different worktrees get separate PRs. Include a before and after screenshot of the UI
 
 Use the following options when provided by the user as --option:
 <options>
  <deep_exploration>Create at least 3 exploration agents<deep_exploration>
  <loop>After verification run the whole flow again starting from exploration</loop>
- <variants>Implement different variants. Each on it's own worktree</variants>
  <product>Apply a broader product perspective<product>
- <pr>Open a PR. Different worktrees get separate PRs. Include a before and after screenshot of the UI<pr>
+ <variants>Implement different variants. Each on it's own worktree</variants>
+ <user_feedback>Before implementing the solution present your plan get feedback from the user</user_feedback>
 </options>
