@@ -5,7 +5,27 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[1] / ".claude" / "skills"
-SKILLS = ("create-ui",)
+SKILLS = (
+    "browser-qa",
+    "create-ui",
+    "deep-review",
+    "documentation-overhaul",
+    "domain-review",
+    "elixir-deps-update",
+    "feature-review",
+    "general-checkup",
+    "generic-ux-review",
+    "high-level-review",
+    "impl-check",
+    "interactive-review",
+    "product-flow-review",
+    "qa-check",
+    "workspace-optimization",
+)
+SUPPORT_FILES = (
+    "elixir-deps-update/reference/finding-changelogs.md",
+    "elixir-deps-update/scripts/parse_mix_lock_diff.py",
+)
 
 
 def build():
@@ -18,6 +38,9 @@ def build():
         if header.strip() or f"name: {name}" not in frontmatter.splitlines() or not body.strip():
             raise ValueError(f"Invalid skill or mismatched name: {name}")
         files[f"skills/{name}/SKILL.md"] = skill
+
+    for path in SUPPORT_FILES:
+        files[f"skills/{path}"] = (SOURCE / path).read_bytes()
 
     for path, content in files.items():
         if path.startswith("skills/"):

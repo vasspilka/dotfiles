@@ -60,10 +60,27 @@ Run `./plugins/vasilis-toolkit/build.py` with Python 3 to refresh the packaged
 skills and generate a versioned ZIP beside the script. Commit the packaged
 skills with their sources for Git installs. The ZIP is ignored by Git.
 
-For a separate Cloud installation, use the ZIP. Upload it in ChatGPT on the web under **Plugins → Add ZIP file**
-when available. Install it and open a fresh Codex Cloud chat to test `create-ui`.
+### Codex Cloud
 
-Edit the original skill in `.claude/skills/create-ui/SKILL.md`. The builder
-includes only the SKILL.md files named in `SKILLS`. Add supporting files
-explicitly if a future skill needs them. Bump the version in
-`plugins/vasilis-toolkit/plugin.json` before uploading an update.
+For a personal installation, upload `plugins/vasilis-toolkit/vasilis-toolkit-0.2.0.zip`
+in ChatGPT on the web under **Plugins → Add ZIP file** if available. Install
+the plugin, start a new Cloud chat and type `$` to find `deep-review` or `browser-qa`.
+
+Alternatively, add `vasspilka/dotfiles` to your Cloud environment and run the
+following from the dotfiles checkout in its setup chat. Use one installation
+method per environment to avoid duplicates.
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+cp -R plugins/vasilis-toolkit/skills/. "$HOME/.agents/skills/"
+```
+
+This updates matching files, so check for personal edits first. Publish the
+environment and test in a new task. Repeat after pulling toolkit updates.
+
+### Updating the toolkit
+
+Edit the originals in `.claude/skills/`. List skill directories in `SKILLS`
+and any required scripts or references in `SUPPORT_FILES` in the builder.
+Bump the version in `plugins/vasilis-toolkit/plugin.json` and rebuild before
+uploading an update. The toolkit includes the Phoenix version of `qa-check`.

@@ -96,11 +96,11 @@ tests — and re-run until it exits 0.
 
 ### 7. Draft the PR body
 
-Extract the actual version changes from the lock diff and classify them:
+Set `SKILL_DIR` to the absolute directory containing this SKILL.md. From the project root, extract the version changes from the lock diff and classify them.
 
 ```bash
 git diff main -- mix.lock \
-  | python3 ~/.claude/skills/elixir-deps-update/scripts/parse_mix_lock_diff.py
+  | python3 "$SKILL_DIR/scripts/parse_mix_lock_diff.py"
 ```
 
 This yields a JSON array holding one `{package, app, old_version, new_version,
